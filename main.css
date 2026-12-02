@@ -2,6 +2,10 @@
     box-sizing: border-box;
 }
 
+:root {
+    --list-rows: 31;
+}
+
 body {
     margin: 0;
     padding: 2rem 1rem;
@@ -15,7 +19,8 @@ body {
     max-width: 38rem;
     margin: 0 auto;
     padding: 2rem;
-    background: #09091d;
+    overflow-wrap: anywhere;
+    background: ##22222e;
     border: 1px solid #45415a;
     border-radius: 0.75rem;
 }
@@ -26,6 +31,7 @@ h1, h2, p {
 
 h1 {
     margin-bottom: 0.25rem;
+    color: #5c8eff;
 }
 
 h2 {
@@ -42,14 +48,23 @@ label {
     margin-bottom: 1rem;
 }
 
+#dictionary-file {
+    max-width: 100%;
+}
+
+#dictionary-status, #definition-credit {
+    color: #5c8eff;
+}
+
 .search {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.5rem;
 }
 
 #word {
     min-width: 0;
-    flex: 1;
+    flex: 1 1 6rem;
     padding: 0.6rem;
     color: #ffa600;
     background: #17172d;
@@ -95,7 +110,7 @@ button:disabled {
     font-size: 0.9rem;
 }
 
-#word-list, .definition-panel {
+#word-list, #word-rev-list, .definition-panel {
     margin: 0;
     padding: 0.5rem;
     background: #111126;
@@ -103,7 +118,10 @@ button:disabled {
     border-radius: 0.3rem;
 }
 
-#word-list {
+#word-list, #word-rev-list {
+    position: relative;
+    height: min(calc(var(--list-rows) * 1.8rem + 1rem + 2px), 70vh);
+    overflow-y: auto;
     list-style: none;
     font-family: monospace;
     font-size: 1rem;
@@ -121,37 +139,46 @@ button:disabled {
     color: inherit;
 }
 
-.details > section + section {
-    margin-top: 1rem;
+#definition {
+    margin-bottom: 1rem;
 }
 
-@media (min-width: 700px), (orientation: landscape) {
+.word-lists {
+    display: grid;
+    gap: 1rem;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 1rem 0.5rem;
+    }
+
+    .checker {
+        padding: 1rem;
+    }
+}
+
+@media (min-width: 700px), (min-width: 480px) and (orientation: landscape) {
     .checker {
         max-width: 60rem;
     }
 
-    .details.has-definition {
-        display: grid;
+    .word-lists {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1rem;
-    }
-
-    .details > section + section {
-        margin-top: 0;
     }
 }
 
-#word-list li {
+#word-list li, #word-rev-list li {
     padding: 0.15rem 0.5rem;
 }
 
-#word-list .match {
+#word-list .match, #word-rev-list .match {
     color: #75e49a;
     background: #183c2b;
     font-weight: 700;
 }
 
-#word-list .insertion {
+#word-list .insertion, #word-rev-list .insertion {
     min-height: 0.35rem;
     margin: 0.2rem 0;
     padding: 0;
