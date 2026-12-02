@@ -49,4 +49,5 @@ Serving HTTP on 0.0.0.0 port 3001 (http://0.0.0.0:3001/) ...
 ...
 ```
 - In a web browser, visit the URL displayed by the server, in this case http://0.0.0.0:3001/.
-
+- If you want to access it on other devices on your local newtwork, make sure to allow the port in the firewall on the server host:  For example, with `ufw` do something like:
+`$ sudo ufw allow from 192.168.1.0/24 to any port 3001 proto tcp`
